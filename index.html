@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I.E.E. 階級考 SOP</title>
+<meta name="claude:search" content="英語部 I.E.E. Level-up Evaluations 階級考的老師作業流程一頁式網站。上方可切換 Level，常用連結（考卷、成績登記、成績級距）會跟著換；下方依時間軸分成考前複習、考週、登記成績、考後與補考等階段，並附家長公版文字的複製按鈕。像一份學校的考試工作手冊或 SOP。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 給老師的工作手冊，親切、清楚，和 A Plus 英語部平台同一個家族
+   IDEA: 平台入口的大圓角白卡片 + 從卡片角落探頭的圓形小角色
+   PICTURE: 頂部白卡片裡的六站時間軸，深紫圓點、珊瑚到芥末的軌道
+   COLOUR and TYPE: 奶油底、深紫主色、珊瑚粉與芥末黃點綴；Plus Jakarta Sans + Noto Sans TC
+   LAYOUT: 標題與 Level 膠囊 → 連結卡片格 → 時間軸卡片 → 各階段白卡片 */
+:root{color-scheme:light dark;--bg:light-dark(#FFF6F3,#1d1726);--card:light-dark(#FFFFFF,#272033);--soft:light-dark(#FFFBF9,#2e2639);--ink:light-dark(#2E2438,#f3edf7);--mute:light-dark(#736672,#b8abbc);--line:light-dark(#F3DCD6,#3d3249);--plum:light-dark(#3A2755,#d9cde8);--on-plum:light-dark(#ffffff,#2E2438);--plum-soft:light-dark(#EFE8F6,#3a2d50);--plum-ink:light-dark(#4A3470,#d9cde8);--brand:#EC837F;--brand-soft:light-dark(#FEC9C1,#5a2f30);--brand-ink:light-dark(#963A36,#ffc9c1);--mustard:#F7CE74;--mustard-soft:light-dark(#FDF1D4,#4a3c1a);--mustard-ink:light-dark(#6B4A00,#f7ce74);--blue:#6f8fcf}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Plus Jakarta Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+.blob{position:absolute;border-radius:50%;pointer-events:none}
+.blob::before,.blob::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#2E2438;top:34%}
+.blob::before{left:30%}.blob::after{left:55%}
+.blob.dark::before,.blob.dark::after{background:#fff}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:12px}
+.brandrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}
+.brandrow b{font-size:17px;font-weight:700}
+.brand{display:inline-flex;align-items:center;gap:10px}.brand img{width:36px;height:auto;display:block}
+.brandrow span{font-size:13px;padding:4px 12px;border-radius:999px;background:var(--brand-soft);color:var(--brand-ink)}
+.kick{color:var(--mute);font-size:15px;margin:0 0 6px}
+.top h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:0;font-weight:700;text-wrap:balance;letter-spacing:-.01em}
+.top .sub{color:var(--mute);margin:8px 0 0;font-size:15px}
+.lvrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0 20px}
+.lvrow span{font-weight:600;margin-right:4px;font-size:15px}
+.lv{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px/1 inherit;font-family:inherit;cursor:pointer}
+.lv:hover{border-color:var(--plum)}
+.lv[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:var(--on-plum)}
+.lv:focus-visible,.copy:focus-visible,.links a:focus-visible,.tl a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.links a,.links .miss{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:22px;background:var(--card);text-decoration:none;min-height:112px;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.links a:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px #3a275544}
+.links small{color:var(--mute);font-size:13px;order:-1}
+.links b{font-size:19px;font-weight:700;position:relative;z-index:1}
+.links .card2{position:relative;display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:22px;background:var(--card);min-height:112px;border:1px solid var(--line)}
+.links .card2 small{color:var(--mute);font-size:13px;order:-1}
+.links .card2 b{font-size:19px;font-weight:700}
+.links .gos{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.links .card2 .go{margin-top:0;text-decoration:none;min-height:36px;display:inline-flex;flex-direction:row;align-items:center;border:0;gap:0;padding:6px 14px}
+.links .card2 .go:hover{box-shadow:none}
+.links .card2 .go:hover{filter:brightness(1.15)}
+.links .go.alt{background:var(--brand-soft);color:var(--brand-ink)}
+.links .go{margin-top:auto;align-self:flex-start;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--plum);color:var(--on-plum);position:relative;z-index:1}
+.links .key .blob{width:96px;height:96px;right:-26px;bottom:-34px}
+.links .miss{border-style:dashed;background:transparent}
+.links .miss .go{background:var(--mustard-soft);color:var(--mustard-ink)}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <div class="brandrow"><b class="brand"><img src="data:image/webp;base64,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" alt="A Plus logo" width="36" height="40">A Plus 英語部</b><span>英語部課務平台・SOP</span></div>
+  <p class="kick">I.E.E. Level-up Evaluations・2026.10 版</p>
+  <h1>階級考 SOP</h1>
+  <p class="sub">約每 2 個月一次，日期依英語部 TimeTree 行事曆。</p>
+  <div class="lvrow" role="group" aria-label="選擇 Level"><span>目前 Level</span><div id="lvbtns" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+  <div class="links" id="links"></div>
+ </div>
+</header>
+
+<style>
+.plan{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px)}
+.plan .blob{width:120px;height:120px;left:-36px;bottom:-50px;background:var(--mustard)}
+.cd small{display:block;color:var(--mute);font-size:14px}
+.cd .big{font-size:clamp(34px,5vw,48px);font-weight:800;line-height:1.05;margin:6px 0;letter-spacing:-.01em}
+.cd .rng{font-size:17px;font-weight:600}
+.cd .state{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;background:var(--brand-soft);color:var(--brand-ink);font-size:14px;font-weight:700}
+.notes{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;position:relative;z-index:1}
+.notes li{font-size:15px;padding:10px 14px;border-radius:14px;background:var(--mustard-soft);color:var(--mustard-ink)}
+.ttbtn{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0 18px;border-radius:999px;background:var(--plum);color:var(--on-plum);font-weight:700;font-size:15px;text-decoration:none;position:relative;z-index:1}
+.sched{width:100%;border-collapse:collapse;font-size:15px}
+.sched td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.sched td:first-child{white-space:nowrap;font-weight:600;width:1%;color:var(--mute);font-variant-numeric:tabular-nums}
+.sched tr.now td{background:var(--plum-soft)}
+.sched tr.now td:first-child{color:var(--plum-ink);box-shadow:inset 4px 0 0 var(--plum)}
+.sched tr.past td{color:var(--mute);opacity:.6}
+.sched .tag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--plum);color:var(--on-plum);margin-left:6px;white-space:nowrap}
+.plan h2{font-size:20px;margin:0 0 10px}
+.sched tr.hol td{background:color-mix(in srgb,var(--brand-soft) 40%,var(--card));color:var(--brand-ink)}
+.sched tr.hol td:first-child{color:var(--brand-ink)}
+.stag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--mustard);color:#2E2438;margin-right:6px;white-space:nowrap}
+.sched tr.sch td{background:var(--mustard-soft);color:var(--mustard-ink)}
+.htag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--brand);color:#2E2438;margin-right:6px;white-space:nowrap}
+.hwk{font-size:12px;margin-left:6px;opacity:.8;white-space:nowrap}
+.hols{position:relative;z-index:1;margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid var(--brand);background:color-mix(in srgb,var(--brand-soft) 30%,var(--card))}
+.hols:empty,.lpbox:empty{display:none}
+.lpbox{position:relative;z-index:1;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--plum);color:var(--on-plum);font-size:15px}
+.lpbox b{display:block;font-size:16px;margin-bottom:2px}
+.sched tr.lp td{font-weight:700}
+.hols b{display:block;font-size:15px;color:var(--brand-ink);margin-bottom:6px}
+.hols ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
+.hols li span{font-weight:700;margin-right:8px;white-space:nowrap}
+.hols li em{font-style:normal;font-size:12px;color:var(--mute);margin-left:6px;white-space:nowrap}
+@media(max-width:760px){.plan{grid-template-columns:minmax(0,1fr)}.plan .blob{display:none}.sched td:first-child{white-space:normal}}
+</style>
+<section class="band" id="schedule" style="padding-top:8px;padding-bottom:8px">
+ <div class="wrap plan">
+  <span class="blob" aria-hidden="true"></span>
+  <div class="cd" id="cd"></div>
+  <div>
+   <h2 id="schedTitle">這一輪的日程</h2>
+   <div class="scroll"><table class="sched"><tbody id="sched"></tbody></table></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.tlband{padding-top:8px}
+.tlcard{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px 6px}
+.tlcard>h2{font-size:22px;margin:0 0 4px 4px;position:relative;z-index:1}
+.tlcard .blob{width:78px;height:78px;right:-16px;top:-30px;background:var(--plum)}.tlcard .blob::before,.tlcard .blob::after{width:10px;height:10px;top:48%}
+.tl{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));gap:0;position:relative;padding:14px 0 22px}
+.tl::before{content:"";position:absolute;left:7%;right:7%;top:48px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--brand),var(--mustard))}
+.tl a{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--ink);padding:0 6px}
+.tl .wk{font-size:13px;color:var(--mute);height:20px}
+.tl .dot{width:44px;height:44px;border-radius:50%;background:var(--plum);color:var(--on-plum);display:grid;place-items:center;font:700 18px/1 inherit;font-family:inherit;margin:5px 0 10px;box-shadow:0 0 0 6px var(--card);transition:transform .2s}
+.tl a.exam .dot{background:var(--brand);color:#2E2438;width:54px;height:54px;margin-top:0}
+.tl a:hover .dot{transform:translateY(-3px)}
+.tl b{font-size:16px;line-height:1.3;font-weight:700}
+.tl .d{font-style:normal;font-size:13px;font-weight:700;color:var(--plum-ink);background:var(--plum-soft);border-radius:999px;padding:1px 9px;margin-top:6px;white-space:nowrap}.tl .d:empty{display:none}
+.tl a.now .dot{box-shadow:0 0 0 6px var(--card),0 0 0 10px var(--mustard)}.tl a.now b::after{content:"現在";font-size:11px;font-weight:700;margin-left:5px;padding:1px 7px;border-radius:999px;background:var(--mustard);color:#2E2438;vertical-align:2px}
+.tl small{font-size:13px;color:var(--mute);line-height:1.4;margin-top:3px}
+@media(max-width:860px){.tl{grid-template-columns:repeat(6,150px)}}
+</style>
+<nav class="band tlband" aria-label="流程時間軸">
+ <div class="wrap tlcard"><span class="blob dark" aria-hidden="true"></span><h2>流程時間軸</h2><div class="scroll">
+  <div class="tl">
+   <a data-st="review" href="#review"><span class="wk">考前 1 週</span><span class="dot">1</span><b>複習週</b><small>Review Week、Practice Sheet</small><i class="d"></i></a>
+   <a data-st="prep" href="#prep"><span class="wk">考前 1 週</span><span class="dot">2</span><b>考前準備</b><small>印考卷、提醒進度</small><i class="d"></i></a>
+   <a data-st="exam" href="#exam" class="exam"><span class="wk">考試週</span><span class="dot">3</span><b>階級考週</b><small>口說課考試、批改</small><i class="d"></i></a>
+   <a data-st="grades" href="#grades"><span class="wk">考試週起 1 週內</span><span class="dot">4</span><b>登記線上成績</b><small>填總扣分、標級距</small><i class="d"></i></a>
+   <a data-st="after" href="#after"><span class="wk">考後第 1～2 週</span><span class="dot">5</span><b>訂正與發放</b><small>Report Card、簽名回收</small><i class="d"></i></a>
+   <a data-st="retake" href="#retake"><span class="wk">2.5 週內完成</span><span class="dot">6</span><b>補考與親師溝通</b><small>補考規劃、迎接新級數</small><i class="d"></i></a>
+  </div></div>
+ </div>
+</nav>
+
+<style>
+main .band{padding-top:10px;padding-bottom:10px}
+main{padding-bottom:30px}
+.sec{position:relative;overflow:hidden;display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(20px,4vw,48px);max-width:1240px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,36px)}
+.sec>header{position:relative}
+.sec>header .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--plum);color:var(--on-plum);font-weight:700;margin-bottom:12px}
+.sec>header .when{display:inline-block;background:var(--plum-soft);color:var(--plum-ink);font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-top:8px}
+.sec>header .sw:not(:empty)::after{content:"・"}
+.sec>header p{color:var(--mute);margin:10px 0 0;font-size:15px}
+.sec>.blob{width:110px;height:110px;left:-34px;bottom:-46px;opacity:.95}
+ul.do{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.do>li{padding:12px 16px 12px 44px;background:var(--soft);border:1px solid var(--line);border-radius:14px;position:relative}
+ul.do>li::before{content:"";position:absolute;left:16px;top:19px;width:14px;height:14px;border:2px solid var(--plum);border-radius:5px}
+ul.do>li.warn{border-color:var(--brand);background:color-mix(in srgb,var(--brand-soft) 35%,var(--card))}
+ul.do>li.warn::before{border-color:var(--brand);background:var(--brand)}
+ul.do ul,ul.do ol{margin:6px 0 0;padding-left:20px;color:var(--mute)}
+h3{font-size:18px;margin:26px 0 10px;font-weight:700}
+h3:first-child{margin-top:0}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--mustard-soft);color:var(--mustard-ink);margin-right:4px;white-space:nowrap}
+.lk{color:var(--brand-ink);font-weight:700;text-underline-offset:3px;text-decoration-color:var(--brand)}
+.lk.missing{color:var(--mute);text-decoration:none;font-weight:500}
+@media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr)}.sec>.blob{display:none}}
+</style>
+<main>
+
+<section class="band" id="review"><div class="sec">
+ <header><div class="n">1</div><h2>考前一週：複習週</h2><span class="when"><span class="sw"></span>Review Week</span><p>目標：讓學生熟悉題型、帶回家給家長簽名複習。</p></header>
+ <div>
+  <ul class="do">
+   <li>複習週把 A.P.O. 與 Grammar 後方的 <b>Practice Sheet</b> 批改訂正完，給家長簽名。</li>
+   <li><span class="pill">U、S 級</span>彩色雙面列印 <a class="lk" data-k="practice">Learning Sheet</a> 讓學生練習，訂正好的練習卷貼在 Writing Book，帶回家簽名並複習。
+     <ul><li>U 級：Sentence + Grammar</li><li>S 級：Sentence</li></ul></li>
+   <li>所有 Practice Sheet 解答都在雲端；Grammar 另有 Extra Grammar Practice 給學生考前加強。</li>
+   <li>英文課怎麼帶複習：
+     <ol><li>搭配階級考卷帶學生熟悉題型</li><li>把練習題寫在作業本／考試本，回家可再複習</li><li>加強常錯概念</li></ol></li>
+   <li>複習週的書寫文法、單字句型課如果遇到 ECC，在不影響班級狀態下可以和口說課對調。</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band" id="prep"><div class="sec">
+ <header><div class="n">2</div><h2>考前準備</h2><span class="when"><span class="sw"></span>考前 1 週</span><p>考卷、進度表、提前跟家長打預防針。</p></header>
+ <div>
+  <ul class="do">
+   <li>核心課程老師開始印製正式考卷：<b>黑白雙面、先不裝訂</b>。考卷在 <a class="lk" data-k="exam">Level <span class="lvn"></span> 考題＋Answer Key</a>。</li>
+   <li>考前一週第一堂課（Voc.），英語總導師再次提醒學生測驗進度，並帶學生詳讀測驗進度表。</li>
+   <li>學生在某個核心課程比較跟不上時，提前讓家長知道在家可以怎麼複習。</li>
+   <li><b>開始寫下一個 Level 的 Lesson Plan</b>，建議從考前一週開始，最晚在階級考週最後一天之前完成，並主動交給組長檢查。</li>
+  </ul>
+  <h3>口說評量改制（2026 年 9 月起，取代 LINE Mission）</h3>
+  <ul class="do">
+   <li>階級考當週，學生在口說課念原 LINE Mission 的內容給老師評分。</li>
+   <li>為了提升評分效率，學生可以分組一起念，<b>最多兩人一組</b>。</li>
+   <li class="warn">要留意全班學生的秩序。</li>
+   <li>評分級距請看 <a class="lk" data-k="scale">Level <span class="lvn"></span> 成績級距</a>。</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band" id="exam"><div class="sec">
+ <header><div class="n">3</div><h2>階級考週</h2><span class="when"><span class="sw"></span>考試週</span><p>正確的考試態度、看得懂題目、批改一致。</p></header>
+ <div>
+  <h3>考前引導影片（先看影片熟悉流程）</h3>
+  <ul class="do" id="videos"></ul>
+  <h3>考試當下</h3>
+  <ul class="do">
+   <li>引導學生正確寫上 Family Time 班級、英文姓名和日期。<br><span style="color:var(--mute)">例：Class: FAA　Name: Austin　Date: Oct. 21st</span></li>
+   <li>低年級學生考前在白板上示範題型，可以有效減少看不懂題目指令的問題。</li>
+   <li>寫完安靜交卷，複習下一堂核心課程的考試項目；全班效率高的話，老師可以當下批改並請學生在課堂訂正。</li>
+   <li>提早寫完的學生：
+     <ul><li>成績優異、不需補考 → ECC 時間，或預習下一堂考試內容</li><li>錯誤過多、需要補考 → 改完的考卷發回訂正，錯的單字或題目抄在 Writing Book 練習</li></ul></li>
+  </ul>
+  <h3>批改方式</h3>
+  <ul class="do">
+   <li><b>紅筆</b>圈出錯誤，每大題依指示標上扣分，總分欄寫上得分。</li>
+   <li>學生訂正後老師用<b>藍筆</b>打勾，訂正完畢的考卷在成績下方寫 <b>ok</b>。</li>
+   <li>每份考卷的答案卷上都有解答和大題配分。</li>
+  </ul>
+  <h3>這週最後一天</h3>
+  <ul class="do">
+   <li class="warn"><b>下一個 Level 的 Lesson Plan 截止</b>：在階級考週最後一天之前完成，並<b>主動交給組長檢查</b>。</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band" id="grades"><div class="sec">
+ <header><div class="n">4</div><h2>登記線上成績</h2><span class="when"><span class="sw"></span>改完就登記，期限一週</span><p>登記的是「總扣分」，級距最後由組長統一處理。</p></header>
+ <div>
+  <ul class="do">
+   <li>到 <a class="lk" data-k="grades">Level <span class="lvn"></span> 成績登記</a> 找到該年度的該 Level。</li>
+   <li>考卷當下改完就可以開始登記，登記期間為一週。</li>
+   <li>線上登記的是<b>總扣分</b>，登記在有 <b>M</b> 字的欄位。</li>
+   <li>填寫方式可參考往年資料：<a class="lk" data-k="sample">總校 Level 1 成績（2023 線上名單）</a>。</li>
+   <li>和 Family 班級不同級數的學生，成績要特別標註考試的級別與階級，並上指定底色（級距也要標底色），例如 (P1)、(A1)。</li>
+   <li>登記完後，由組長一次處理全校的級距；學生請假補考時，英文老師也可以自行補填級距。</li>
+   <li>級距標準見 <a class="lk" data-k="scale">Level <span class="lvn"></span> 成績級距</a>：<b>B+ 為及格</b>，<span class="pill">B、B−</span>需要補考。</li>
+   <li>Junior 6 的成績也要登記，成績單由 Melody 製作。</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band" id="after"><div class="sec">
+ <header><div class="n">5</div><h2>考後：訂正、發放、簽名回收</h2><span class="when"><span class="sw"></span>考後第 1～2 週</span><p>前一個級數收尾，同時預習新級數。</p></header>
+ <div>
+  <h3>考後第 1 週：訂正與討論</h3>
+  <ul class="do">
+   <li>帶著各班考卷找各校組長討論學生學習狀況，並討論考卷是否適合發回家（例如 3 張考卷未達標，或書寫狀況太差）。</li>
+   <li>各核心課程發考卷讓學生<b>在班上統一訂正</b>，確認無誤後用藍筆打勾並收回。</li>
+   <li>留意訂正工整度，錯字可在 Writing Book 練習，次數由老師彈性調整。</li>
+   <li>訂正好的考卷整理好交給英語導師（英語導師要主動追蹤）；英語總導師把四張核心課程考卷釘在左上角並收回。</li>
+  </ul>
+  <h3>考後第 2 週：發放資料</h3>
+  <ul class="do">
+   <li>每位學生：<b>Report Card（成績單）</b> + <b>Evaluation Sheet（階級考考卷）</b>。Report Card 浮貼在 I.E.E. Material 封面內頁。</li>
+   <li><span class="pill">第一次考階級考</span>（Level 1 新生，或插班生第一次考試）另外加發 <b>I.E.E. Portfolio</b>（英語學習歷程簡介）和 <b>I.E.E. Map</b>（學習地圖）。I.E.E. Map 只發一次，插班生別漏掉並加以說明。</li>
+   <li>英語老師在班上說明 Portfolio 前，自己要先熟悉內容，並看過新版 Report Card 解析影片。</li>
+  </ul>
+  <h3>哪些要簽名？</h3>
+  <div class="scroll"><table class="tbl">
+   <thead><tr><th>資料</th><th>家長簽名</th><th>最後誰保留</th></tr></thead>
+   <tbody>
+    <tr><td>I.E.E. Portfolio</td><td>不用</td><td>學生</td></tr>
+    <tr><td>I.E.E. Map</td><td>不用</td><td>學生</td></tr>
+    <tr><td>Report Card（成績單）</td><td class="yes">需要</td><td>學生</td></tr>
+    <tr><td>Evaluation Sheet（階級考考卷）</td><td class="yes">需要，簽在第一張右上英語級數下方</td><td>老師全面收回</td></tr>
+   </tbody>
+  </table></div>
+  <ul class="do" style="margin-top:12px">
+   <li>學生把家長簽好名的考卷和 Report Card 拿給英語老師檢查，老師用紅筆在家長簽名欄打勾 ✔。</li>
+   <li>考卷全面收回，是為了公平性，也因為兄弟姊妹可能在不同級數。</li>
+   <li>小一新生與插班生：發完 I.E.E. 資料後，傳送 Report Card 影片與公版文字（見下方 <a class="lk" href="#templates">家長公版文字</a>）。</li>
+  </ul>
+  <h3>製作 Report Card（Tiffany 影片說明）</h3>
+  <ol class="steps">
+   <li>打開管理職提供的成績單 Excel，確認學生名單與 Level，填寫每位學生五科評等（A+、A、A−、B+、B、B−）。M 欄可記錄分數，報告書只讀取評等欄。</li>
+   <li>打開 <a class="lk" data-k="rc">Report Card 產生器</a>，按「上傳成績 Excel」，選班級與學生，用「總覽」檢查漏填。</li>
+   <li>按「評語草稿」或「全班草稿」，逐一「檢查／確認評語」，依實際上課情況修改並儲存。改了評等，要重新確認評語。</li>
+   <li>按「單筆」下載學生的 B5 PDF，或選好班級後「批次輸出」。離開前按「備份進度」下載目前資料。</li>
+  </ol>
+  <p style="color:var(--mute);font-size:15px">ERP 名單與老師評等表由管理職準備；J 級只提供學生名單、不產出報告書，成績單最後由 Melody 統一產出。講解影片：<a class="lk" data-k="rcvideo">Report Card 播放清單</a></p>
+ </div>
+</div></section>
+<style>
+.tbl{border-collapse:collapse;width:100%;min-width:480px;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl th{font-size:13px;color:var(--mute);font-weight:700}
+.tbl td.yes{color:var(--brand-ink);font-weight:700}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ol.steps li{counter-increment:s;position:relative;padding:12px 16px 12px 52px;background:var(--mustard-soft);border-radius:14px}
+ol.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--mustard);color:#2E2438;font-weight:700;display:grid;place-items:center;font-size:14px}
+</style>
+
+<section class="band" id="retake"><div class="sec">
+ <header><div class="n">6</div><h2>補考、親師溝通、迎接新級數</h2><span class="when"><span class="sw"></span>補考 2.5 週內完成</span><p>親師溝通週：從考前一週到考後一週，共 3 週。</p></header>
+ <div>
+  <h3>補考規劃</h3>
+  <ul class="do">
+   <li>分析補考級數，核心課程相同的話可以同級數跨班一起考。</li>
+   <li>補考時間安排在 <b>2.5 週內</b>完成；需要家長配合時，和教學老師合作並告知家長。</li>
+   <li>補考前一週發 <a class="lk" data-k="notice">補考加強通知單</a>，張貼在聯絡簿（印出手寫或用 AI 編輯都可以）。</li>
+   <li>補考後登記線上成績，文字標<b>淺莓紅色 2</b>，並保留原始成績做參考。</li>
+  </ul>
+  <h3>讓學生和家長看重補考</h3>
+  <ul class="do">
+   <li><b>學生端：</b>補考是重新學習檢視的機會，不是失敗的象徵；老師會協助，但自己也要付上努力。幫學生訂個人目標（B → A），透過達標甚至超標獲得成就感。</li>
+   <li><b>家長端：</b>讓家長了解孩子的強弱項，理解老師正全力協助孩子進步，願意在家和老師合作。</li>
+  </ul>
+  <h3>親師溝通</h3>
+  <ul class="do">
+   <li>單上英語的學生，唯一窗口是英語老師，優先聯絡（電訪或面訪，依家長習性判斷）。</li>
+   <li>具體說明孩子目前的狀況：很棒的成長，或需要一起合作的地方，舉實際例子。</li>
+   <li>需要補考的學生可提出加強計畫：① Library Time 全面複習（和館長合作）② 家中複習計畫（說明執行方式）。</li>
+  </ul>
+  <h3>迎接新級數</h3>
+  <ul class="do">
+   <li>檢查考卷、Report Card 是否已簽名：收回考卷，發還 Report Card。</li>
+   <li>結算 Level <span class="lvn"></span> 點數、兌換獎卡，作為邁入 Level <span class="lvnext"></span> 的激勵；預告禮物櫃會全面更新，Level <span class="lvnext"></span> 階級考後可以兌換禮物。</li>
+  </ul>
+ </div>
+</div></section>
+
+<style>
+.tplband{padding-top:34px!important}
+.tpls{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+.tpl{background:var(--card);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;overflow:hidden}
+.tpl header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.tpl header b{font-size:16px;line-height:1.35}
+.tpl header small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.tpl pre{margin:0;padding:14px 16px;white-space:pre-wrap;font:15px/1.7 inherit;font-family:inherit;max-height:300px;overflow:auto}
+.copy{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--plum);color:var(--on-plum);font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.copy.ok{background:var(--brand);color:#2E2438}
+.old{margin-top:22px;border:1px dashed var(--line);border-radius:22px;padding:4px 18px;background:var(--card)}
+.old summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--mute)}
+.old p{color:var(--mute);font-size:15px;margin:4px 0 0}
+.old .tpls{margin:12px 0 16px}
+</style>
+<section class="band tplband" id="templates"><div class="wrap">
+ <h2>家長公版文字</h2>
+ <p style="color:var(--mute);margin:0">按「複製」後直接貼到 LINE。日期請依當次考試修改。</p>
+ <div class="tpls" id="tpls"></div>
+ <details class="old">
+  <summary>已傳達過的文字（需要時再用）</summary>
+  <p>這則是 2026 年 9 月口說評量改制時，給錄過 LINE Mission 的舊生家長的說明，已經傳達過了。之後遇到舊生家長再問起時可以用。</p>
+  <div class="tpls" id="tplsOld"></div>
+ </details>
+</div></section>
+
+<style>
+.foot{font-size:15px;color:var(--mute)}
+.foot .wrap{background:var(--plum-soft);border-radius:22px;padding:22px 24px;color:var(--plum-ink)}
+.foot code{background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:14px}
+</style>
+<footer class="band foot"><div class="wrap">
+ <p style="margin:0">來源：SOP of I.E.E. Level-up Evaluations 2026.10（Google 文件）；日期依英語部 TimeTree 行事曆。</p>
+</div></footer>
+</main>
+
+<script>
+{
+/* ===== 每個 Level 專屬的連結：之後新增 Level 3、Level 5 只要在這裡填網址 ===== */
+const LEVELS = {
+  1: { grades: "https://drive.google.com/drive/folders/1YjnQQBMzDVrvY34ML9j9DAh-uofD0N99",
+       scale:  "https://drive.google.com/file/d/1r57M8HqlUizacRpPyr4dczbilFG9givo/view",
+       exam:   "https://drive.google.com/drive/folders/1gaJJqcgA-HOvEWVAZ6SQ-NPThNoLuXLB" },
+  2: { grades: "https://drive.google.com/drive/folders/1BCKPpXkCpFbjmm3al3gFiozL2MmIz9_E",
+       scale:  "https://drive.google.com/file/d/1IKATELBVmKIQvXCljoez_SUJPORTsgNe/view",
+       exam:   "https://drive.google.com/drive/folders/1taKwqUVMh3EILqctKEe3utM3Faua62Uf" },
+  3: { grades: "https://drive.google.com/drive/folders/1ZZkJ8_OQOcUc6MYtoH5ljsXgYNgyfs_a",
+       scale:  "https://drive.google.com/file/d/1uCY8LHhTuCYCvGvkNYsdaa8hVUBkahEx/view",
+       exam:   "https://drive.google.com/drive/folders/14yZOCF3l3xSE7hyOYFMpFo4jSNbAya_l" },
+  4: { grades: "https://drive.google.com/drive/folders/1SoO6CQuj8MThjp8xqpX-fVZqfx78x1Es",
+       scale:  "https://drive.google.com/file/d/1TIOEk0_UMm9AFST9AwcF6yKyHKHAfjjz/view",
+       exam:   "https://drive.google.com/drive/folders/1MlrzrW-QqB3UHx6aQZ-sp_lE_hSmKj5T" },
+  5: { grades: "https://drive.google.com/drive/folders/1QM0xYe1j6jjePepUKW-1E5DZUPnnDi8L",
+       scale:  "https://drive.google.com/file/d/1YqH83yL_kPl3bUL4cRt7RDIJJ93pSCrc/view",
+       exam:   "https://drive.google.com/drive/folders/1e0JmA_gy3e45m4rYHP4rIvrQTKT1bSP6" }
+};
+/* ===== 所有 Level 共用的連結 ===== */
+const SHARED = {
+  exam:     "https://drive.google.com/drive/folders/1HRRH9PHLDwT5sfzVOE-0_8-goh_VJvg3",
+  practice: "https://drive.google.com/drive/folders/1PbxF2C6XAh5Eehd25yedXZ22-IZcPTtz",
+  sample:   "https://docs.google.com/spreadsheets/d/1iXujwZ4SSgbVe65pvntdschvCtTSH_7PhZu5cG8eXJQ/edit",
+  notice:   "https://drive.google.com/drive/folders/1uAM2gxQSINjmTiQnFnD7qjp4wZnzk__P",
+  rc:       "https://script.google.com/macros/s/AKfycbyDWjj_iHUpamtcIKomykuWfbe4al6RbSiPT_1nYj20vfkzwDvzPBxcZfiPRyvpt9_ztw/exec?view=report",
+  rctut:    "https://youtu.be/-g1uYxiYRsw",
+  rcvideo:  "https://youtube.com/playlist?list=PLRR2wQ15CP9-q5Nl497mMQBCliZXDztCa&si=G5yRjaYbnHA8py9i"
+};
+const VIDEOS = [["A 級","https://youtu.be/v42t6iqLGsE"],["P 級","https://youtu.be/cmrg27eXKME"],["L 級","https://youtu.be/A-pf2h1ZzKg"],["U 級","https://youtu.be/3tQBRTHkEkI"]];
+const DEFAULT_LEVEL = 2;
+
+/* ===== 階級考週（考試週的週一）：每學期在這裡加一行，其他日期會自動算出來 ===== */
+const EXAMS = [
+  { level: 1, start: "2026-10-19", notes: [
+    "考後第一週 10/26–10/30 是平時考週，10/25 起英語作業減量（期中考前一週）",
+    "考後第二週 11/2–11/6 是期中考週，11/1 起英語作業減量（期中考週）"] },
+  { level: 2, start: "2026-12-14", notes: [
+    "12/15（二）G評鑑紙筆測驗",
+    "1/1（五）元旦：檢查簽名、回收考卷只剩 12/31（四）一天"] },
+  { level: 3, start: "2027-02-22", notes: [
+    "遇到春節，範圍表提早在寒假 2/1–2/3 發；寒假沒來上課的學生，改傳電子版階級考範圍通知單",
+    "3/1（一）二二八補假：考後第一週只有 3/2–3/5 四天"],
+    change: { 0: { when: "2/1（一）–2/3（三）", from: "2027-02-01", to: "2027-02-03", text: "提早發放階級考範圍表（遇春節）；寒假沒來的學生傳送電子版階級考範圍通知單" } } },
+  { level: 4, start: "2027-04-19", notes: [
+    "考前一週 4/12–4/16 是期中考週，考前兩週 4/7–4/9 是平時考週：複習週和期中考重疊，作業減量要提前",
+    "4/5（一）、4/6（二）連假：照規律 4/5 要發範圍表，需改到連假前或 4/7（三）之後"] },
+  { level: 5, start: "2027-06-14", notes: [
+    "考試週同時是平時考週，6/14 多所國小畢業典禮",
+    "考後第一週 6/21–6/25 是期末考週：兩週都要作業減量",
+    "6/30 結業式、7/1 放暑假：考後第二週的發放 Report Card、回收考卷會撞到學期結束，需要提前"] }
+];
+const TIMETREE = "https://timetreeapp.com/calendars/P29gXXYAaQuc";
+/* ===== 學校考試週（平時考、期中考、期末考）：英語作業減量 ===== */
+const SCHOOL = [
+  ["2026-10-26","2026-10-30","平時考週"],
+  ["2026-11-02","2026-11-06","期中考週"],
+  ["2027-01-04","2027-01-08","平時考週"],
+  ["2027-01-11","2027-01-15","期末考週"],
+  ["2027-04-07","2027-04-09","平時考週"],
+  ["2027-04-12","2027-04-16","期中考週"],
+  ["2027-06-14","2027-06-18","平時考週"],
+  ["2027-06-21","2027-06-25","期末考週"]
+];
+/* ===== 放假日（來自 TimeTree：國定假日、學校補假、寒暑假）：平日放假才需要列 ===== */
+const HOLIDAYS = [
+  ["2026-10-09","2026-10-09","國慶日補假"],
+  ["2026-10-26","2026-10-26","臺灣光復節補假"],
+  ["2026-11-23","2026-11-23","龍華國小補假"],
+  ["2026-12-07","2026-12-07","新莊、文府、新光、中山國小補假"],
+  ["2026-12-14","2026-12-14","福山、新上、勝利、新民國小補假"],
+  ["2026-12-25","2026-12-25","行憲紀念日"],
+  ["2027-01-01","2027-01-01","元旦"],
+  ["2027-01-21","2027-02-03","寒假"],
+  ["2027-02-04","2027-02-10","除夕、春節連假"],
+  ["2027-03-01","2027-03-01","二二八補假"],
+  ["2027-04-05","2027-04-05","清明節"],
+  ["2027-04-06","2027-04-06","兒童節補假"],
+  ["2027-04-30","2027-04-30","勞動節補假"],
+  ["2027-06-09","2027-06-09","端午節"],
+  ["2027-07-01","2027-07-01","暑假開始"]
+];
+/* 每一項＝[距離考試週週一幾天開始, 幾天結束, 要做的事]（親師溝通週依 SOP：考前一週到考後一週共 3 週） */
+const TASKS = [
+  [-14,-14,"發放階級考範圍表／階級考通知單"],
+  [-7,11,"親師溝通週（考前一週到考後一週，共 3 週）"],
+  [-7,-3,"複習週：Practice Sheet 批改訂正、家長簽名；U／S 級彩印 Learning Sheet"],
+  [-7,-7,"開始寫 {next} Lesson Plan（建議從這週開始）"],
+  [-7,-3,"印製正式考卷（黑白雙面、先不裝訂）；Voc. 課提醒測驗進度"],
+  [0,4,"階級考週：口說課考試、當下批改"],
+  [4,4,"Lesson Plan 截止：完成 {next} Lesson Plan，並在這天之前主動交給組長檢查"],
+  [0,6,"登記線上成績（改完就登記，期限一週）"],
+  [7,11,"考卷在班統一訂正；帶考卷找組長討論學生狀況"],
+  [8,8,"前一級收尾、新一級開跑"],
+  [9,11,"印製 Report Card（第一次考試另外準備 Portfolio、I.E.E. Map）"],
+  [14,16,"發放 Report Card＋考卷（含 J6／JE6 Report Card）"],
+  [17,18,"檢查家長簽名，回收考卷"],
+  [7,21,"補考（2.5 週內完成）；補考前一週發補考加強通知單"]
+];
+const STAGES = { review:[-7,-3], prep:[-7,-3], exam:[0,4], grades:[0,6], after:[7,18], retake:[7,21] };
+const WD = "日一二三四五六";
+const pd = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const add = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const md = d => `${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）`;
+const rng = (a,b) => +a===+b ? md(a) : `${md(a)}–${md(b)}`;
+const short = (a,b) => +a===+b ? `${a.getMonth()+1}/${a.getDate()}` : `${a.getMonth()+1}/${a.getDate()}–${b.getMonth()+1}/${b.getDate()}`;
+const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const wkS = add(today, -((today.getDay()+6)%7)), wkE = add(wkS, 6);
+const cycleFor = n => {
+  const list = EXAMS.filter(e => e.level === n).map(e => ({...e, w: pd(e.start)}));
+  return list.find(e => add(e.w,21) >= today) || list[list.length-1] || null;
+};
+const upcomingLevel = () => { const c = EXAMS.map(e => ({...e, w: pd(e.start)})).find(e => add(e.w,21) >= today); return c && LEVELS[c.level] ? c.level : null; };
+
+function renderSchedule(n){
+  const c = cycleFor(n), cd = document.getElementById("cd"), tb = document.getElementById("sched");
+  document.querySelectorAll(".tl a[data-st]").forEach(a => { a.classList.remove("now"); a.querySelector(".d").textContent = ""; });
+  document.querySelectorAll(".sw").forEach(e => e.textContent = "");
+  if (!c){
+    cd.innerHTML = `<small>Level ${n} 階級考</small><div class="big">日期待補</div><p class="rng" style="color:var(--mute);font-weight:400">在網頁程式的 EXAMS 表加上這個 Level 的考試週，日程就會自動算出來。</p><a class="ttbtn" href="${TIMETREE}" target="_blank" rel="noopener">打開 TimeTree 行事曆 →</a>`;
+    tb.innerHTML = ""; document.getElementById("schedTitle").textContent = "這一輪的日程"; return;
+  }
+  const w = c.w, end = add(w,4), diff = Math.round((w - today)/864e5);
+  let state;
+  if (diff > 0) state = `還有 ${diff} 天`;
+  else if (today <= end) state = "考試週進行中";
+  else if (today <= add(w,21)) state = `考後第 ${Math.floor((today - w)/864e5/7)} 週`;
+  else state = "這一輪已結束";
+  cd.innerHTML = `<small>${diff > 0 ? "下一次" : "這一次"}階級考</small><div class="big">Level ${n}・${esc(state)}</div><div class="rng">${esc(rng(w,end))}</div>`
+    + (c.notes && c.notes.length ? `<ul class="notes">${c.notes.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "")
+    + `<div class="lpbox" id="lp"></div><div class="hols" id="hols"></div><a class="ttbtn" href="${TIMETREE}" target="_blank" rel="noopener">打開 TimeTree 行事曆 →</a>`;
+  document.getElementById("schedTitle").textContent = `Level ${n} 這一輪的日程`;
+  const nextLv = n < 5 ? `Level ${n+1}` : "下一個 Level";
+  const lpS = add(w,-7), lpE = add(w,4), lpLeft = Math.round((lpE - today)/864e5);
+  const lpBox = document.getElementById("lp");
+  if (today >= lpS && today <= lpE) {
+    lpBox.innerHTML = `<b>${esc(nextLv)} Lesson Plan</b>截止 ${esc(md(lpE))}${lpLeft > 0 ? `，還有 ${lpLeft} 天` : "，就是今天"}。寫好後記得主動交給組長檢查喔，早一點交，也有時間一起調整 😊`;
+  } else if (today < lpS) {
+    lpBox.innerHTML = `<b>${esc(nextLv)} Lesson Plan</b>建議 ${esc(md(lpS))} 開始寫，${esc(md(lpE))} 之前完成並主動交給組長檢查`;
+  } else lpBox.innerHTML = "";
+  const WK = ["考前兩週","考前一週","考試週","考後第一週","考後第二週","考後第三週"];
+  const wkName = d => WK[Math.floor((d - w)/864e5/7) + 2] || "";
+  const winS = add(w,-14), winE = add(w,25);
+  const rows = TASKS.map(([a,b,t],i) => {
+    const s = add(w,a), e = add(w,b), ch = c.change && c.change[i];
+    const cs = ch && ch.from ? pd(ch.from) : s, ce = ch && ch.to ? pd(ch.to) : e;
+    const cls = (cs <= wkE && ce >= wkS) ? "now" : (ce < today ? "past" : "");
+    const txt = (ch ? ch.text : t).replace("{next}", nextLv);
+    return { k: +cs, i, html: `<tr class="${cls}${/Lesson Plan 截止/.test(txt)?" lp":""}"><td>${esc(ch ? ch.when : rng(s,e))}</td><td>${esc(txt)}${cls==="now"?'<span class="tag">這週</span>':""}</td></tr>` };
+  });
+  const hols = HOLIDAYS.map(([a,b,t]) => [pd(a),pd(b),t]).filter(([a,b]) => a <= winE && b >= winS);
+  hols.forEach(([a,b,t]) => {
+    const cls = b < today ? " past" : "";
+    rows.push({ k: +a, i: -1, html: `<tr class="hol${cls}"><td>${esc(rng(a,b))}</td><td><span class="htag">放假</span>${esc(t)}<span class="hwk">${esc(wkName(a < winS ? winS : a))}</span></td></tr>` });
+  });
+  SCHOOL.map(([a,b,t]) => [pd(a),pd(b),t]).filter(([a,b]) => a <= winE && b >= winS).forEach(([a,b,t]) => {
+    const cls = b < today ? " past" : (a <= wkE && b >= wkS ? " now" : "");
+    rows.push({ k: +a, i: -2, html: `<tr class="sch${cls}"><td>${esc(rng(a,b))}</td><td><span class="stag">作業減量</span>學校${esc(t)}<span class="hwk">${esc(wkName(a < winS ? winS : a))}</span></td></tr>` });
+  });
+  rows.sort((x,y) => x.k - y.k || x.i - y.i);
+  tb.innerHTML = rows.map(r => r.html).join("");
+  const hb = document.getElementById("hols");
+  hb.innerHTML = hols.length ? `<b>這一輪的放假日，課程安排請特別留意</b><ul>${hols.map(([a,b,t]) => `<li><span>${esc(rng(a,b))}</span>${esc(t)}<em>${esc(wkName(a < winS ? winS : a))}</em></li>`).join("")}</ul>` : "";
+  for (const [st,[a,b]] of Object.entries(STAGES)){
+    const s = add(w,a), e = add(w,b);
+    const lab = st === "retake" ? `約到 ${e.getMonth()+1}/${e.getDate()}` : short(s,e);
+    const el = document.querySelector(`.tl a[data-st="${st}"]`);
+    if (el){ el.querySelector(".d").textContent = lab; if (today >= s && today <= e) el.classList.add("now"); }
+    const sw = document.querySelector(`#${st} .sw`); if (sw) sw.textContent = lab;
+  }
+}
+
+const QUICK = [
+  ["grades", "Level {n} 成績登記", "登記總扣分", true],
+  ["scale", "Level {n} 成績級距", "B+ 及格，B／B− 補考", true],
+  ["exam", "Level {n} 考題＋Answer Key", "考卷與解答"],
+  ["practice", "Practice Learning Sheet", "複習週練習卷與解答"],
+  ["notice", "補考加強通知單", "補考前一週發"],
+  ["rc", "Report Card 產生器", "上傳成績 Excel 產出 PDF"]
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const keys = Object.keys(LEVELS).map(Number).sort((a,b)=>a-b);
+const url = (k, n) => (LEVELS[n] && k in LEVELS[n]) ? LEVELS[n][k] : (SHARED[k] || "");
+
+const tpl = n => [
+ ["舊生家長（P～J 級）","告知口說課改為課堂評量",
+`親愛的家長您好：
+為了讓口說評量更貼近孩子實際的語言運用能力與課堂學習表現，自本學期起，階級考口說項目將調整為於課堂中直接進行測驗。
+過去由孩子回家錄製的 LINE Mission 將改由老師透過課堂中的實際口說互動，評量孩子的發音、口語表達與應答能力，讓評量結果更真實呈現孩子目前的學習狀況。
+
+📌 本學期起
+口說評量｜課堂內完成
+LINE Mission｜無須回家錄製
+測驗內容皆以課堂已學習及練習過的內容為主，老師也會於課程中帶領孩子練習與複習，爸爸媽媽依照平時進度陪伴孩子複習即可。💛
+期待透過這次調整，讓孩子不只是「完成錄製」，而是真正建立自然開口、實際運用英文的能力。
+謝謝爸爸媽媽，讓我們一起繼續成為孩子學習路上的好戰友吧！`],
+ ["新生家長（A 級）","說明口說評量方式（日期請修改）",
+`📣 英語部｜階級考口說評量說明
+
+親愛的家長您好：
+
+孩子即將於 10/19～10/23 迎來第一次英語階級考囉！也提前和爸爸媽媽說明本學年的口說評量方式。
+
+過往口說評量以回家錄製 LINE Mission 進行；自本學年起，將全面改為課堂內口說評量，由老師透過實際互動，評量孩子的發音、口語表達與應答能力。
+
+📌 口說評量｜課堂內完成
+📌 LINE Mission｜無須回家錄製
+
+I.E.E 教材中雖仍會看到 LINE Mission 的內容與錄製方式，爸爸媽媽不需要另外協助錄製或上傳。
+
+評量內容皆為課堂已學習及練習過的內容，老師也會帶領孩子進行考前複習，爸爸媽媽陪伴孩子依平時進度準備即可。💛
+
+謝謝爸爸媽媽，讓我們一起成為孩子學習路上的好戰友！`],
+ ["首次階級考新生、插班生","發完 I.E.E. 資料後傳送 Report Card 影片",
+`Dear parents,
+
+I.E.E Level ${n} Evaluation 結束囉🥳
+
+✉️孩子這週將帶回英語學習成績報告書 Report Card，為了幫助爸爸媽媽了解如何看懂這份報告書，我們預備一份「IEE歷程簡介」，邀請您和孩子一同回顧階級的學習成果！
+
+此外，在Report Card的介紹影片，詳細說明成績報告書的資訊，請點選以下連結觀看⬇️：
+
+https://youtu.be/xl-fJDAcEzI?si=GiWENmDuLMGwyyMb
+
+🖊️為確保這份學習資訊有確實傳遞到爸爸媽媽手裡，需要請家長在看過Report Card後「簽上名」，讓孩子帶回英語班級檢查呦～👍👍
+
+💡最後，再次謝謝爸爸媽媽對孩子教育的用心～讓我們一起在乎他們的學習，並成為彼此的好戰友吧！💪🏻`]
+];
+
+let cur = DEFAULT_LEVEL;
+function render(n){
+  cur = n;
+  document.getElementById("lvbtns").innerHTML = keys.map(k =>
+    `<button class="lv" type="button" data-lv="${k}" aria-pressed="${k===n}">Level ${k}</button>`).join("");
+  document.getElementById("links").innerHTML = QUICK.map(([k,t,s,key]) => {
+    const u = url(k,n), title = esc(t.replace("{n}", n));
+    const bc = ["","var(--brand)","var(--mustard)"][key ? (k==="grades"?1:2) : 0];
+    if (k === "rc" && u) {
+      const tu = url("rctut", n);
+      return `<div class="card2"><b>${title}</b><small>${esc(s)}</small><span class="gos"><a class="go" href="${esc(u)}" target="_blank" rel="noopener">進入 →</a>${tu ? `<a class="go alt" href="${esc(tu)}" target="_blank" rel="noopener">▶ 教學影片</a>` : ""}</span></div>`;
+    }
+    return u ? `<a class="${key?"key":""}" href="${esc(u)}" target="_blank" rel="noopener"><b>${title}</b><small>${esc(s)}</small><span class="go">進入 →</span>${key?`<span class="blob" style="background:${bc}" aria-hidden="true"></span>`:""}</a>`
+             : `<div class="miss"><b>${title}</b><small>${esc(s)}</small><span class="go">連結待補</span></div>`;
+  }).join("");
+  document.querySelectorAll("a[data-k]").forEach(a => {
+    const u = url(a.dataset.k, n);
+    if (u){ a.href = u; a.target = "_blank"; a.rel = "noopener"; a.classList.remove("missing"); a.removeAttribute("title"); }
+    else { a.removeAttribute("href"); a.classList.add("missing"); a.title = "連結待補"; }
+  });
+  const next = keys.find(k => k > n);
+  document.querySelectorAll(".lvn").forEach(e => e.textContent = n);
+  document.querySelectorAll(".lvnext").forEach(e => e.textContent = next ?? n + 1);
+  const card = ([t,s,body],i) =>
+    `<article class="tpl"><header><b>${esc(t)}<small>${esc(s)}</small></b><button class="copy" type="button" data-i="${i}">複製</button></header><pre id="t${i}">${esc(body)}</pre></article>`;
+  const all = tpl(n).map((x,i) => [x,i]);
+  document.getElementById("tpls").innerHTML = all.filter(([,i]) => i !== 0).map(([x,i]) => card(x,i)).join("");
+  document.getElementById("tplsOld").innerHTML = card(all[0][0], 0);
+  renderSchedule(n);
+}
+
+[["exam","var(--brand)",""],["after","var(--mustard)",""],["retake","var(--blue)",""]].forEach(([id,c]) => {
+  const s = document.querySelector("#" + id + " .sec"); if (!s) return;
+  const b = document.createElement("span"); b.className = "blob"; b.setAttribute("aria-hidden","true"); b.style.background = c; s.prepend(b);
+});
+document.getElementById("videos").innerHTML = VIDEOS.map(([l,u]) =>
+  `<li><span class="pill">${esc(l)}</span><a class="lk" href="${esc(u)}" target="_blank" rel="noopener">考試複習方式、引導影片</a></li>`).join("");
+
+function fromHash(){
+  const m = location.hash.match(/^#level-(\d+)$/);
+  return m && LEVELS[m[1]] ? Number(m[1]) : null;
+}
+let start = fromHash();
+render(start ?? upcomingLevel() ?? DEFAULT_LEVEL);
+
+document.getElementById("lvbtns").addEventListener("click", e => {
+  const b = e.target.closest(".lv"); if (!b) return;
+  const n = Number(b.dataset.lv);
+  render(n);
+  try { history.replaceState(null, "", "#level-" + n); } catch(err) { location.hash = "level-" + n; }
+});
+window.addEventListener("hashchange", () => { const n = fromHash(); if (n != null && n !== cur) render(n); });
+
+document.getElementById("templates").addEventListener("click", async e => {
+  const b = e.target.closest(".copy"); if (!b) return;
+  const text = document.getElementById("t" + b.dataset.i).textContent;
+  try { await navigator.clipboard.writeText(text); b.textContent = "已複製"; }
+  catch(err){
+    const r = document.createRange(); r.selectNodeContents(document.getElementById("t" + b.dataset.i));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "已選取，請按複製";
+  }
+  b.classList.add("ok");
+  setTimeout(() => { b.textContent = "複製"; b.classList.remove("ok"); }, 1800);
+});
+}
+</script>
+</body>
+</html>
