@@ -379,19 +379,24 @@ ol.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;widt
 const LEVELS = {
   1: { grades: "https://drive.google.com/drive/folders/1YjnQQBMzDVrvY34ML9j9DAh-uofD0N99",
        scale:  "https://drive.google.com/file/d/1r57M8HqlUizacRpPyr4dczbilFG9givo/view",
-       exam:   "https://drive.google.com/drive/folders/1gaJJqcgA-HOvEWVAZ6SQ-NPThNoLuXLB" },
+       exam:   "https://drive.google.com/drive/folders/1gaJJqcgA-HOvEWVAZ6SQ-NPThNoLuXLB",
+       syl:    "https://drive.google.com/drive/folders/1bfHolm10PvOskM_1Oq6GVglyOwyrfBVK" },
   2: { grades: "https://drive.google.com/drive/folders/1BCKPpXkCpFbjmm3al3gFiozL2MmIz9_E",
        scale:  "https://drive.google.com/file/d/1IKATELBVmKIQvXCljoez_SUJPORTsgNe/view",
-       exam:   "https://drive.google.com/drive/folders/1taKwqUVMh3EILqctKEe3utM3Faua62Uf" },
+       exam:   "https://drive.google.com/drive/folders/1taKwqUVMh3EILqctKEe3utM3Faua62Uf",
+       syl:    "https://drive.google.com/drive/folders/1yoyXGrrY5c6r3TgvRHcYRLnRWikwfcHH" },
   3: { grades: "https://drive.google.com/drive/folders/1ZZkJ8_OQOcUc6MYtoH5ljsXgYNgyfs_a",
        scale:  "https://drive.google.com/file/d/1uCY8LHhTuCYCvGvkNYsdaa8hVUBkahEx/view",
-       exam:   "https://drive.google.com/drive/folders/14yZOCF3l3xSE7hyOYFMpFo4jSNbAya_l" },
+       exam:   "https://drive.google.com/drive/folders/14yZOCF3l3xSE7hyOYFMpFo4jSNbAya_l",
+       syl:    "https://drive.google.com/drive/folders/1D7GTIYeoxb2-ONfuXRF6ati7nuXKz-LK" },
   4: { grades: "https://drive.google.com/drive/folders/1SoO6CQuj8MThjp8xqpX-fVZqfx78x1Es",
        scale:  "https://drive.google.com/file/d/1TIOEk0_UMm9AFST9AwcF6yKyHKHAfjjz/view",
-       exam:   "https://drive.google.com/drive/folders/1MlrzrW-QqB3UHx6aQZ-sp_lE_hSmKj5T" },
+       exam:   "https://drive.google.com/drive/folders/1MlrzrW-QqB3UHx6aQZ-sp_lE_hSmKj5T",
+       syl:    "https://drive.google.com/drive/folders/1ZId3kduJrg1ymw464WNxruXIsGa85gOR" },
   5: { grades: "https://drive.google.com/drive/folders/1QM0xYe1j6jjePepUKW-1E5DZUPnnDi8L",
        scale:  "https://drive.google.com/file/d/1YqH83yL_kPl3bUL4cRt7RDIJJ93pSCrc/view",
-       exam:   "https://drive.google.com/drive/folders/1e0JmA_gy3e45m4rYHP4rIvrQTKT1bSP6" }
+       exam:   "https://drive.google.com/drive/folders/1e0JmA_gy3e45m4rYHP4rIvrQTKT1bSP6",
+       syl:    "https://drive.google.com/drive/folders/1KPhfQ41HX1ThpzjrdDJfG05f0avXSKkx" }
 };
 /* ===== 所有 Level 共用的連結 ===== */
 const SHARED = {
@@ -550,6 +555,7 @@ const QUICK = [
   ["grades", "Level {n} 成績登記", "登記總扣分", true],
   ["scale", "Level {n} 成績級距", "B+ 及格，B／B− 補考", true],
   ["exam", "Level {n} 考題＋Answer Key", "考卷與解答"],
+  ["syl", "Level {n} 課綱", "教學內容與進度"],
   ["practice", "Practice Learning Sheet", "複習週練習卷與解答"],
   ["notice", "補考加強通知單", "補考前一週發"],
   ["rc", "Report Card 產生器", "上傳成績 Excel 產出 PDF"]
