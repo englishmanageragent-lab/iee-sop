@@ -52,7 +52,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .links a:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px #3a275544}
 .links small{color:var(--mute);font-size:13px;order:-1}
 .links b{font-size:19px;font-weight:700;position:relative;z-index:1}
-.links .card2{position:relative;display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:22px;background:var(--card);min-height:112px;border:1px solid var(--line)}
+.links .card2{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:22px;background:var(--card);min-height:112px;border:1px solid var(--line)}
 .links .card2 small{color:var(--mute);font-size:13px;order:-1}
 .links .card2 b{font-size:19px;font-weight:700}
 .links .gos{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
@@ -611,6 +611,9 @@ function render(n){
   document.getElementById("links").innerHTML = QUICK.map(([k,t,s,key]) => {
     const u = url(k,n), title = esc(t.replace("{n}", n));
     const bc = ["","var(--brand)","var(--mustard)"][key ? (k==="grades"?1:2) : 0];
+    if (k === "grades" && u) {
+      return `<div class="card2 key"><b>${title}</b><small>${esc(s)}</small><span class="gos"><a class="go" href="${esc(u)}" target="_blank" rel="noopener">進入 →</a><a class="go alt" href="#grades">↓ 登記方式</a></span><span class="blob" style="background:${bc}" aria-hidden="true"></span></div>`;
+    }
     if (k === "rc" && u) {
       const tu = url("rctut", n);
       return `<div class="card2"><b>${title}</b><small>${esc(s)}</small><span class="gos"><a class="go" href="${esc(u)}" target="_blank" rel="noopener">進入 →</a>${tu ? `<a class="go alt" href="${esc(tu)}" target="_blank" rel="noopener">▶ 教學影片</a>` : ""}</span></div>`;
