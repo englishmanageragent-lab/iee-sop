@@ -555,10 +555,10 @@ const QUICK = [
   ["grades", "Level {n} 成績登記", "登記總扣分", true],
   ["scale", "Level {n} 成績級距", "B+ 及格，B／B− 補考", true],
   ["exam", "Level {n} 考題＋Answer Key", "考卷與解答"],
-  ["syl", "Level {n} 課綱", "教學內容與進度"],
   ["practice", "Practice Learning Sheet", "複習週練習卷與解答"],
   ["notice", "補考加強通知單", "補考前一週發"],
-  ["rc", "Report Card 產生器", "上傳成績 Excel 產出 PDF"]
+  ["rc", "Report Card 產生器", "上傳成績 Excel 產出 PDF"],
+  ["syl", "Level {n} 課綱", "教學內容與進度"]
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const keys = Object.keys(LEVELS).map(Number).sort((a,b)=>a-b);
