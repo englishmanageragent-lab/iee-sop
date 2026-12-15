@@ -517,7 +517,7 @@ function renderSchedule(n){
     + (c.notes && c.notes.length ? `<ul class="notes">${c.notes.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "")
     + `<div class="lpbox" id="lp"></div><div class="hols" id="hols"></div><a class="ttbtn" href="${TIMETREE}" target="_blank" rel="noopener">打開 TimeTree 行事曆 →</a>`;
   document.getElementById("schedTitle").textContent = `Level ${n} 這一輪的日程`;
-  const nextLv = n < 5 ? `Level ${n+1}` : "下一個 Level";
+  const nextLv = n < 5 ? `Level ${n+1}` : "6+ Elite 菁英計畫";
   const lpS = add(w,-7), lpE = add(w,4), lpLeft = Math.round((lpE - today)/864e5);
   const lpBox = document.getElementById("lp");
   if (today >= lpS && today <= lpE) {
