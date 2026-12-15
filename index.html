@@ -149,7 +149,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
    <a data-st="review" href="#review"><span class="wk">考前 1 週</span><span class="dot">1</span><b>複習週</b><small>Review Week、Practice Sheet</small><i class="d"></i></a>
    <a data-st="prep" href="#prep"><span class="wk">考前 1 週</span><span class="dot">2</span><b>考前準備</b><small>印考卷、提醒進度</small><i class="d"></i></a>
    <a data-st="exam" href="#exam" class="exam"><span class="wk">考試週</span><span class="dot">3</span><b>階級考週</b><small>口說課考試、批改</small><i class="d"></i></a>
-   <a data-st="grades" href="#grades"><span class="wk">考試週起 1 週內</span><span class="dot">4</span><b>登記線上成績</b><small>填總扣分、標級距</small><i class="d"></i></a>
+   <a data-st="grades" href="#grades"><span class="wk">考後一週週五截止</span><span class="dot">4</span><b>登記線上成績</b><small>填總扣分、標級距</small><i class="d"></i></a>
    <a data-st="after" href="#after"><span class="wk">考後第 1～2 週</span><span class="dot">5</span><b>訂正與發放</b><small>Report Card、簽名回收</small><i class="d"></i></a>
    <a data-st="retake" href="#retake"><span class="wk">2.5 週內完成</span><span class="dot">6</span><b>補考與親師溝通</b><small>補考規劃、迎接新級數</small><i class="d"></i></a>
   </div></div>
@@ -242,11 +242,11 @@ h3:first-child{margin-top:0}
 </div></section>
 
 <section class="band" id="grades"><div class="sec">
- <header><div class="n">4</div><h2>登記線上成績</h2><span class="when"><span class="sw"></span>改完就登記，期限一週</span><p>登記的是「總扣分」，級距最後由組長統一處理。</p></header>
+ <header><div class="n">4</div><h2>登記線上成績</h2><span class="when"><span class="sw"></span>改完就登記，考後一週週五截止</span><p>登記的是「總扣分」，級距最後由組長統一處理。</p></header>
  <div>
   <ul class="do">
    <li>到 <a class="lk" data-k="grades">Level <span class="lvn"></span> 成績登記</a> 找到該年度的該 Level。</li>
-   <li>考卷當下改完就可以開始登記，登記期間為一週。</li>
+   <li>考卷當下改完就可以開始登記。考試週最後一天會提醒大家登記，<b>最晚在階級考後一週的週五</b>完成。</li>
    <li>線上登記的是<b>總扣分</b>，登記在有 <b>M</b> 字的欄位。</li>
    <li>填寫方式可參考往年資料：<a class="lk" data-k="sample">總校 Level 1 成績（2023 線上名單）</a>。</li>
    <li>和 Family 班級不同級數的學生，成績要特別標註考試的級別與階級，並上指定底色（級距也要標底色），例如 (P1)、(A1)。</li>
@@ -423,7 +423,7 @@ const EXAMS = [
   { level: 3, start: "2027-02-22", notes: [
     "遇到春節，範圍表提早在寒假 2/1–2/3 發；寒假沒來上課的學生，改傳電子版階級考範圍通知單",
     "3/1（一）二二八補假：考後第一週只有 3/2–3/5 四天"],
-    change: { 9: { when: "3/2（二）", from: "2027-03-02", to: "2027-03-02", text: "前一級收尾、新一級開跑（3/1 二二八補假，改 3/2）" }, 0: { when: "2/1（一）–2/3（三）", from: "2027-02-01", to: "2027-02-03", text: "提早發放階級考範圍表（遇春節）；寒假沒來的學生傳送電子版階級考範圍通知單" } } },
+    change: { 10: { when: "3/2（二）", from: "2027-03-02", to: "2027-03-02", text: "前一級收尾、新一級開跑（3/1 二二八補假，改 3/2）" }, 0: { when: "2/1（一）–2/3（三）", from: "2027-02-01", to: "2027-02-03", text: "提早發放階級考範圍表（遇春節）；寒假沒來的學生傳送電子版階級考範圍通知單" } } },
   { level: 4, start: "2027-04-19", notes: [
     "考前一週 4/12–4/16 是期中考週，考前兩週 4/7–4/9 是平時考週：複習週和期中考重疊，作業減量要提前",
     "4/5（一）、4/6（二）清明連假：範圍表改在 4/7（三）發"],
@@ -472,7 +472,8 @@ const TASKS = [
   [-7,-3,"印製正式考卷（黑白雙面、先不裝訂）；Voc. 課提醒測驗進度"],
   [0,4,"階級考週：口說課考試、當下批改"],
   [4,4,"Lesson Plan 截止：完成 {next} Lesson Plan，並在這天之前主動交給組長檢查"],
-  [0,6,"登記線上成績（改完就登記，期限一週）"],
+  [4,4,"提醒：開始登記線上成績（改完就登記）"],
+  [11,11,"線上成績登記截止（最後期限）"],
   [7,11,"考卷在班統一訂正；帶考卷找組長討論學生狀況"],
   [7,7,"前一級收尾、新一級開跑"],
   [9,11,"印製 Report Card（第一次考試另外準備 Portfolio、I.E.E. Map）"],
@@ -480,7 +481,7 @@ const TASKS = [
   [17,18,"檢查家長簽名，回收考卷"],
   [7,21,"補考（2.5 週內完成）；補考前一週發補考加強通知單"]
 ];
-const STAGES = { review:[-7,-3], prep:[-7,-3], exam:[0,4], grades:[0,6], after:[7,18], retake:[7,21] };
+const STAGES = { review:[-7,-3], prep:[-7,-3], exam:[0,4], grades:[0,11], after:[7,18], retake:[7,21] };
 const WD = "日一二三四五六";
 const pd = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
 const add = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
