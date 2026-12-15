@@ -421,6 +421,7 @@ const EXAMS = [
     "12/15（二）G評鑑紙筆測驗",
     "1/1（五）元旦：檢查簽名、回收考卷只剩 12/31（四）一天",
     "12/25（五）行憲紀念日：成績登記截止提前到 12/24（四）"],
+    stages: { grades: ["2026-12-14","2026-12-24"] },
     change: { 8: { when: "12/24（四）", from: "2026-12-24", to: "2026-12-24", text: "線上成績登記截止（最後期限；12/25 放假，提前到 12/24）" } } },
   { level: 3, start: "2027-02-22", notes: [
     "遇到春節，範圍表提早在寒假 2/1–2/3 發；寒假沒來上課的學生，改傳電子版階級考範圍通知單",
@@ -430,11 +431,13 @@ const EXAMS = [
     "考前一週 4/12–4/16 是期中考週，考前兩週 4/7–4/9 是平時考週：複習週和期中考重疊，作業減量要提前",
     "4/5（一）、4/6（二）清明連假：範圍表改在 4/7（三）發",
     "4/30（五）勞動節補假：成績登記截止提前到 4/29（四）"],
+    stages: { grades: ["2027-04-19","2027-04-29"] },
     change: { 8: { when: "4/29（四）", from: "2027-04-29", to: "2027-04-29", text: "線上成績登記截止（最後期限；4/30 勞動節補假，提前到 4/29）" }, 0: { when: "4/7（三）", from: "2027-04-07", to: "2027-04-07", text: "發放階級考範圍表／階級考通知單（4/5–4/6 連假，改 4/7 發）" } } },
   { level: 5, start: "2027-06-14", notes: [
     "考試週同時是平時考週，6/14 多所國小畢業典禮",
     "考後第一週 6/21–6/25 是期末考週：兩週都要作業減量",
     "6/30 結業式：所有流程提前在 6/30 前完成；補考可以延到暑假進行"],
+    stages: { grades: ["2027-06-14","2027-06-21"], after: ["2027-06-21","2027-06-29"], retake: ["2027-06-21","2027-07-09","可延到暑假"] },
     change: {
       8: { when: "6/21（一）", from: "2027-06-21", to: "2027-06-21", text: "線上成績登記截止（最後期限；配合 6/30 結業提前）" },
       10: { when: "6/21（一）", from: "2027-06-21", to: "2027-06-21", text: "Level 5 收尾（6+ Elite 暑假才開始，不用開跑新級數）" },
@@ -556,8 +559,9 @@ function renderSchedule(n){
   const hb = document.getElementById("hols");
   hb.innerHTML = hols.length ? `<b>這一輪的放假日，課程安排請特別留意</b><ul>${hols.map(([a,b,t]) => `<li><span>${esc(rng(a,b))}</span>${esc(t)}<em>${esc(wkName(a < winS ? winS : a))}</em></li>`).join("")}</ul>` : "";
   for (const [st,[a,b]] of Object.entries(STAGES)){
-    const s = add(w,a), e = add(w,b);
-    const lab = st === "retake" ? `約到 ${e.getMonth()+1}/${e.getDate()}` : short(s,e);
+    const ov = c.stages && c.stages[st];
+    const s = ov ? pd(ov[0]) : add(w,a), e = ov ? pd(ov[1]) : add(w,b);
+    const lab = ov && ov[2] ? ov[2] : st === "retake" ? `約到 ${e.getMonth()+1}/${e.getDate()}` : short(s,e);
     const el = document.querySelector(`.tl a[data-st="${st}"]`);
     if (el){ el.querySelector(".d").textContent = lab; if (today >= s && today <= e) el.classList.add("now"); }
     const sw = document.querySelector(`#${st} .sw`); if (sw) sw.textContent = lab;
